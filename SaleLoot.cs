@@ -138,6 +138,7 @@ namespace SaleLoot
         [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
         [SettingPropertyBool("{=SaleLoot_Enabled_Name}Enable mod", Order = -1,
             RequireRestart = false,
+            IsToggle = true,
             HintText = "{=SaleLoot_Enabled_Hint}Turn the mod on or off. When off, the 'Sell Loot' menu option is hidden and nothing else happens.")]
         public bool Enabled
         {
@@ -218,7 +219,7 @@ namespace SaleLoot
         }
 
         // ============================================================
-        //  GOODS (master switch + 22 individual toggles)
+        //  GOODS + ANIMALS (master switch + 29 individual toggles)
         // ============================================================
 
         private bool _enableGoods = true;
@@ -226,6 +227,7 @@ namespace SaleLoot
         [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
         [SettingPropertyBool("{=SaleLoot_EnableGoods_Name}Sell goods", Order = -1,
             RequireRestart = false,
+            IsToggle = true,
             HintText = "{=SaleLoot_EnableGoods_Hint}Turn on or off the whole Goods section. When off, no goods are ever sold, regardless of individual toggles.")]
         public bool EnableGoods
         {
@@ -364,6 +366,48 @@ namespace SaleLoot
         [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
         [SettingPropertyBool("{=SaleLoot_Good_thamaskene_steel_Name}Thamaskene Steel", Order = 21, RequireRestart = false)]
         public bool GoodThamaskeneSteel { get { try { return _goodThamaskeneSteel; } catch { return false; } } set { try { if (_goodThamaskeneSteel != value) { _goodThamaskeneSteel = value; OnPropertyChanged(nameof(GoodThamaskeneSteel)); } } catch { } } }
+
+        // --- hides (Шкуры)
+        private bool _goodHides = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Good_hides_Name}Hides", Order = 22, RequireRestart = false)]
+        public bool GoodHides { get { try { return _goodHides; } catch { return false; } } set { try { if (_goodHides != value) { _goodHides = value; OnPropertyChanged(nameof(GoodHides)); } } catch { } } }
+
+        // --- planks (Доски, ID = planks)
+        private bool _goodPlanks = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Good_planks_Name}Planks", Order = 23, RequireRestart = false)]
+        public bool GoodPlanks { get { try { return _goodPlanks; } catch { return false; } } set { try { if (_goodPlanks != value) { _goodPlanks = value; OnPropertyChanged(nameof(GoodPlanks)); } } catch { } } }
+
+        // --- felt
+        private bool _goodFelt = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Good_felt_Name}Felt", Order = 24, RequireRestart = false)]
+        public bool GoodFelt { get { try { return _goodFelt; } catch { return false; } } set { try { if (_goodFelt != value) { _goodFelt = value; OnPropertyChanged(nameof(GoodFelt)); } } catch { } } }
+
+        // --- tools
+        private bool _goodTools = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Good_tools_Name}Tools", Order = 25, RequireRestart = false)]
+        public bool GoodTools { get { try { return _goodTools; } catch { return false; } } set { try { if (_goodTools != value) { _goodTools = value; OnPropertyChanged(nameof(GoodTools)); } } catch { } } }
+
+        // --- sheep
+        private bool _goodSheep = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Good_sheep_Name}Sheep", Order = 26, RequireRestart = false)]
+        public bool GoodSheep { get { try { return _goodSheep; } catch { return false; } } set { try { if (_goodSheep != value) { _goodSheep = value; OnPropertyChanged(nameof(GoodSheep)); } } catch { } } }
+
+        // --- cow
+        private bool _goodCow = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Good_cow_Name}Cow", Order = 27, RequireRestart = false)]
+        public bool GoodCow { get { try { return _goodCow; } catch { return false; } } set { try { if (_goodCow != value) { _goodCow = value; OnPropertyChanged(nameof(GoodCow)); } } catch { } } }
+
+        // --- hog
+        private bool _goodHog = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Good_hog_Name}Hog", Order = 28, RequireRestart = false)]
+        public bool GoodHog { get { try { return _goodHog; } catch { return false; } } set { try { if (_goodHog != value) { _goodHog = value; OnPropertyChanged(nameof(GoodHog)); } } catch { } } }
     }
 
     // ============================================================
@@ -487,7 +531,7 @@ namespace SaleLoot
     // ============================================================
     //  CORE LOGIC
     // ============================================================
-    internal enum LootCategory { None, Weapon, Ammo, Armor, HorseArmor, Goods }
+    internal enum LootCategory { None, Weapon, Ammo, Armor, HorseArmor, Goods, Animal }
 
     internal static class SaleLootLogic
     {
@@ -647,7 +691,7 @@ namespace SaleLoot
                 int rejectedLockKey = 0;
                 int rejectedPrice = 0;
 
-                // Goods-specific counters
+                // Goods/Animals-specific counters
                 int rejectedGoodsMaster = 0;
                 int rejectedGoodsFood = 0;
                 int rejectedGoodsToggle = 0;
@@ -668,8 +712,8 @@ namespace SaleLoot
                     var cat = GetCategory(item);
                     if (cat == LootCategory.None) { rejectedCategory++; continue; }
 
-                    // ---- GOODS branch ----
-                    if (cat == LootCategory.Goods)
+                    // ---- GOODS + ANIMAL branch (no tier, individual toggle) ----
+                    if (cat == LootCategory.Goods || cat == LootCategory.Animal)
                     {
                         if (!settings.EnableGoods) { rejectedGoodsMaster++; continue; }
                         if (item.IsFood) { rejectedGoodsFood++; continue; }
@@ -712,7 +756,7 @@ namespace SaleLoot
                     + " tier=" + rejectedTier
                     + " lockKey=" + rejectedLockKey
                     + " price=0=" + rejectedPrice
-                    + " | goods: master=" + rejectedGoodsMaster
+                    + " | goods/animals: master=" + rejectedGoodsMaster
                     + " food=" + rejectedGoodsFood
                     + " toggle=" + rejectedGoodsToggle);
 
@@ -878,6 +922,9 @@ namespace SaleLoot
 
                 case ItemObject.ItemTypeEnum.Goods:
                     return LootCategory.Goods;
+
+                case ItemObject.ItemTypeEnum.Animal:
+                    return LootCategory.Animal;
             }
 
             string name = t.ToString();
@@ -911,6 +958,8 @@ namespace SaleLoot
                     return LootCategory.HorseArmor;
                 case "Goods":
                     return LootCategory.Goods;
+                case "Animal":
+                    return LootCategory.Animal;
             }
             return LootCategory.None;
         }
@@ -943,6 +992,7 @@ namespace SaleLoot
                 case LootCategory.Armor: return s.MaxArmorTier;
                 case LootCategory.HorseArmor: return s.MaxHorseArmorTier;
                 case LootCategory.Goods: return int.MaxValue;
+                case LootCategory.Animal: return int.MaxValue;
             }
             return -1;
         }
@@ -974,6 +1024,13 @@ namespace SaleLoot
                 case "steel": return s.GoodSteel;
                 case "fine_steel": return s.GoodFineSteel;
                 case "thamaskene_steel": return s.GoodThamaskeneSteel;
+                case "hides": return s.GoodHides;
+                case "planks": return s.GoodPlanks;
+                case "felt": return s.GoodFelt;
+                case "tools": return s.GoodTools;
+                case "sheep": return s.GoodSheep;
+                case "cow": return s.GoodCow;
+                case "hog": return s.GoodHog;
                 default: return false;
             }
         }
