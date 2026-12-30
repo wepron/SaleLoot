@@ -1,0 +1,2293 @@
+// ======================================================================
+// FILE: SaleLoot.csproj
+// ======================================================================
+
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1FC5BB47-1618-49C3-9510-179EC798BEFC}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SaleLoot</RootNamespace>
+    <AssemblyName>SaleLoot</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\Modules\SaleLoot\bin\Win64_Shipping_Client\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\Modules\SaleLoot\bin\Win64_Shipping_Client\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Bannerlord.Harmony">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client\Bannerlord.Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MCM.UI.Adapter.MCMv5">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\Modules\Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client\MCM.UI.Adapter.MCMv5.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MCMv5">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\Modules\Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client\MCMv5.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TaleWorlds.CampaignSystem">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.CampaignSystem.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.CampaignSystem.ViewModelCollection">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.CampaignSystem.ViewModelCollection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.Core">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.Core.ViewModelCollection">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.Core.ViewModelCollection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.Engine">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.Engine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.Library">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.Library.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.Localization">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.Localization.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.MountAndBlade">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.MountAndBlade.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TaleWorlds.ObjectSystem">
+      <HintPath>D:\Games\Mount.and.Blade.II.Bannerlord.v1.5.7-P2P\bin\Win64_Shipping_Client\TaleWorlds.ObjectSystem.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="SaleLoot_Logger.cs" />
+    <Compile Include="SaleLoot_Logic.cs" />
+    <Compile Include="SaleLoot_Patches.cs" />
+    <Compile Include="SaleLoot_Settings.cs" />
+    <Compile Include="SaleLoot_SubModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
+
+
+// ======================================================================
+// FILE: SaleLoot_Logger.cs
+// ======================================================================
+
+using System;
+using System.IO;
+using System.Text;
+
+namespace SaleLoot
+{
+    internal static class SaleLootLog
+    {
+        private static readonly object _lock = new object();
+        private static string _logPath = null;
+        private static bool _initFailed = false;
+
+        private static string LogPath
+        {
+            get
+            {
+                if (_logPath != null) return _logPath;
+                if (_initFailed) return null;
+                try
+                {
+                    string dir = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                        "Mount and Blade II Bannerlord",
+                        "Configs",
+                        "SaleLoot");
+                    if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                    _logPath = Path.Combine(dir, "saleloot.log");
+                    return _logPath;
+                }
+                catch
+                {
+                    _initFailed = true;
+                    return null;
+                }
+            }
+        }
+
+        public static void Clear()
+        {
+            try
+            {
+                var p = LogPath;
+                if (p != null && File.Exists(p)) File.Delete(p);
+            }
+            catch { }
+        }
+
+        public static void Write(string message)
+        {
+            try
+            {
+                var s = SaleLootSettings.Instance;
+                if (s == null || !s.VerboseLog) return;
+
+                WriteRaw($"[{DateTime.Now:HH:mm:ss.fff}] {message}\r\n");
+            }
+            catch { }
+        }
+
+        public static void Error(string message)
+        {
+            WriteRaw($"[{DateTime.Now:HH:mm:ss.fff}] [ERROR] {message}\r\n");
+        }
+
+        public static void Exc(string where, Exception ex)
+        {
+            try
+            {
+                var sb = new StringBuilder();
+                sb.AppendFormat("[{0:HH:mm:ss.fff}] [EXC] {1}: {2}\r\n", DateTime.Now, where, ex.Message);
+
+                Exception current = ex;
+                int depth = 0;
+                while (current != null)
+                {
+                    if (depth > 0)
+                        sb.AppendFormat("  InnerException[{0}] ({1}): {2}\r\n", depth, current.GetType().FullName, current.Message);
+                    sb.Append(current.StackTrace);
+                    sb.Append("\r\n");
+                    current = current.InnerException;
+                    depth++;
+                }
+
+                WriteRaw(sb.ToString());
+            }
+            catch { }
+        }
+
+        private static void WriteRaw(string text)
+        {
+            try
+            {
+                var p = LogPath;
+                if (p == null) return;
+
+                lock (_lock)
+                {
+                    File.AppendAllText(p, text, Encoding.UTF8);
+                }
+            }
+            catch { }
+        }
+    }
+}
+
+
+// ======================================================================
+// FILE: SaleLoot_Logic.cs
+// ======================================================================
+
+using Helpers;
+using System;
+using System.Collections;
+using System.Reflection;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Inventory;
+using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.CampaignSystem.ViewModelCollection.Inventory;
+using TaleWorlds.Core;
+using TaleWorlds.Core.ViewModelCollection;
+using TaleWorlds.Library;
+using TaleWorlds.Localization;
+
+namespace SaleLoot
+{
+    internal enum LootCategory
+    {
+        None,
+        Weapon,
+        Ammo,
+        Armor,
+        HorseArmor,
+        Goods,
+        Animal
+    }
+
+    internal static class SaleLootLogic
+    {
+        private class Candidate : IComparable
+        {
+            public SPItemVM VM;
+            public int Price;
+            public int MaxSellCount;
+            public bool UsePriceFilter;
+            public int MinProfitType;
+
+            public int CompareTo(object obj)
+            {
+                if (obj is Candidate other)
+                    return Price.CompareTo(other.Price);
+                return 0;
+            }
+        }
+
+        private class FoodEntry : IComparable
+        {
+            public SPItemVM VM;
+            public string FoodKey;
+            public int Count;
+            public int Price;
+            public int Reserved;
+            public bool IsSellable;
+
+            public int CompareTo(object obj)
+            {
+                if (obj is FoodEntry other)
+                    return Price.CompareTo(other.Price);
+                return 0;
+            }
+        }
+
+        private class BuyCandidate : IComparable
+        {
+            public SPItemVM VM;
+            public string FoodId;
+            public int Price;
+            public int ModeIndex;
+            public int NeededUnits;
+
+            public int CompareTo(object obj)
+            {
+                if (obj is BuyCandidate other)
+                    return Price.CompareTo(other.Price);
+                return 0;
+            }
+        }
+
+        private static bool _pendingStage = false;
+        private static string _pendingSettlementId = null;
+        private static MethodInfo _processSellItemMethod = null;
+        private static MethodInfo _processBuyItemMethod = null;
+        private static FieldInfo _invLogicField = null;
+
+        public static void ClearPendingStage(string reason)
+        {
+            if (_pendingStage)
+            {
+                SaleLootLog.Write("ClearPendingStage: reason=" + reason);
+                _pendingStage = false;
+                _pendingSettlementId = null;
+            }
+        }
+
+        public static void OpenTradeAndStage(Settlement settlement)
+        {
+            try
+            {
+                var settings = SaleLootSettings.Instance;
+                if (settings == null || !settings.Enabled)
+                {
+                    SaleLootLog.Write("OpenTradeAndStage: mod disabled, abort.");
+                    return;
+                }
+
+                if (settlement == null || (!settlement.IsTown && !settlement.IsVillage))
+                {
+                    SaleLootLog.Write("OpenTradeAndStage: invalid settlement, abort.");
+                    return;
+                }
+
+                _pendingStage = true;
+                _pendingSettlementId = settlement.StringId;
+                SaleLootLog.Write("OpenTradeAndStage: settlement=" + settlement.Name + " flag set, opening trade screen.");
+
+                InventoryScreenHelper.ActivateTradeWithCurrentSettlement();
+                SaleLootLog.Write("OpenTradeAndStage: trade screen opened.");
+            }
+            catch (Exception ex)
+            {
+                ClearPendingStage("exception in OpenTradeAndStage");
+                SaleLootLog.Exc("OpenTradeAndStage", ex);
+                Msg("SaleLoot error: " + ex.Message, SaleLootSettings.Instance);
+            }
+        }
+
+        internal static void OnInventoryReady(SPInventoryVM vm, string caller)
+        {
+            try
+            {
+                if (!_pendingStage)
+                {
+                    SaleLootLog.Write("OnInventoryReady(" + caller + "): no pending stage, ignore.");
+                    return;
+                }
+                if (vm == null)
+                {
+                    SaleLootLog.Write("OnInventoryReady(" + caller + "): vm null, ignore.");
+                    return;
+                }
+
+                var s = SaleLootSettings.Instance;
+                if (s == null || !s.Enabled)
+                {
+                    ClearPendingStage("mod disabled");
+                    return;
+                }
+
+                var currentSettlement = Settlement.CurrentSettlement;
+                if (currentSettlement == null || !string.Equals(currentSettlement.StringId, _pendingSettlementId, StringComparison.Ordinal))
+                {
+                    ClearPendingStage("settlement mismatch");
+                    return;
+                }
+
+                int rightCount = -1;
+                int leftCount = -1;
+                try { rightCount = vm.RightItemListVM != null ? vm.RightItemListVM.Count : -1; } catch { }
+                try { leftCount = vm.LeftItemListVM != null ? vm.LeftItemListVM.Count : -1; } catch { }
+
+                int merchantGold = -1;
+                try { merchantGold = vm.LeftInventoryOwnerGold; } catch { }
+
+                var inv = TryGetInventoryLogic(vm);
+
+                SaleLootLog.Write("OnInventoryReady(" + caller + "): rightCount=" + rightCount
+                    + " leftCount=" + leftCount
+                    + " LeftInventoryOwnerGold=" + merchantGold
+                    + " inv=" + (inv != null ? "ok" : "null"));
+
+                if (rightCount <= 0 && leftCount <= 0)
+                {
+                    SaleLootLog.Write("OnInventoryReady: both lists empty, waiting for next call.");
+                    return;
+                }
+                if (merchantGold < 0)
+                {
+                    SaleLootLog.Write("OnInventoryReady: merchant gold < 0, waiting for next call.");
+                    return;
+                }
+
+                ClearPendingStage("conditions met");
+                SaleLootLog.Write("OnInventoryReady: conditions met, running ApplyTradeOperations.");
+
+                ApplyTradeOperations(vm, inv, currentSettlement, merchantGold);
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnInventoryReady(" + caller + ")", ex);
+            }
+        }
+
+        private static InventoryLogic TryGetInventoryLogic(SPInventoryVM vm)
+        {
+            try
+            {
+                if (_invLogicField == null)
+                {
+                    _invLogicField = typeof(SPInventoryVM).GetField(
+                        "_inventoryLogic",
+                        BindingFlags.Instance | BindingFlags.NonPublic);
+                }
+                return _invLogicField?.GetValue(vm) as InventoryLogic;
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("TryGetInventoryLogic", ex);
+                return null;
+            }
+        }
+
+        private static int GetMinRequiredProfitType(int selectedIndex)
+        {
+            switch (selectedIndex)
+            {
+                case 1: return (int)SPItemVM.ProfitTypes.Default;     // 0
+                case 2: return (int)SPItemVM.ProfitTypes.Profit;      // 1
+                case 3: return (int)SPItemVM.ProfitTypes.HighProfit;  // 2
+                default: return -99;
+            }
+        }
+
+        private static float GetDailyFoodConsumption()
+        {
+            float dailyConsumption = 0f;
+            try
+            {
+                if (MobileParty.MainParty != null)
+                {
+                    float fc = MobileParty.MainParty.FoodChange;
+                    if (fc < 0f) dailyConsumption = -fc;
+                }
+            }
+            catch { }
+
+            if (dailyConsumption <= 0.01f && MobileParty.MainParty != null)
+            {
+                int healthy = MobileParty.MainParty.MemberRoster.TotalHealthyCount;
+                dailyConsumption = Math.Max(0.05f, healthy * 0.05f);
+            }
+
+            return dailyConsumption > 0.01f ? dailyConsumption : 0.05f;
+        }
+
+        private static void ApplyTradeOperations(SPInventoryVM vm, InventoryLogic invLogic, Settlement settlement, int initialMerchantGold)
+        {
+            var settings = SaleLootSettings.Instance;
+            if (settings == null || !settings.Enabled) return;
+
+            bool isVillage = settlement != null && settlement.IsVillage;
+            bool skipSelling = isVillage && settings.VillageBuyOnly;
+            long soldValueTotal = 0;
+            int soldUnitsTotal = 0;
+            float soldWeightTotal = 0f;
+            bool savedEntire = vm.IsEntireStackModifierActive;
+            bool savedFive = vm.IsFiveStackModifierActive;
+            vm.IsEntireStackModifierActive = false;
+            vm.IsFiveStackModifierActive = false;
+            try
+            {
+                if (!skipSelling)
+                {
+                    ApplyStagingSell(vm, invLogic, settings, initialMerchantGold, out soldUnitsTotal, out soldValueTotal, out soldWeightTotal);
+                }
+                else
+                {
+                    SaleLootLog.Write("ApplyTradeOperations: village buy-only mode active, skipping sell stage.");
+                }
+                long boughtValueTotal = 0;
+                int boughtUnitsTotal = 0;
+                if (settings.EnableFoodBuy)
+                {
+                    ApplyFoodBuying(vm, invLogic, settings, isVillage, soldValueTotal, soldWeightTotal, out boughtUnitsTotal, out boughtValueTotal);
+                }
+                if (soldUnitsTotal == 0 && boughtUnitsTotal == 0)
+                {
+                    if (skipSelling)
+                        Msg("{=SaleLoot_Msg_NoFoodToBuy}No suitable provisions to buy.", settings);
+                    else
+                        Msg("{=SaleLoot_Msg_Nothing}No suitable loot to sell.", settings);
+                }
+            }
+            finally
+            {
+                vm.IsEntireStackModifierActive = savedEntire;
+                vm.IsFiveStackModifierActive = savedFive;
+            }
+        }
+        // ============================================================
+        //  STAGE 1: SELLING LOOT & SURPLUS
+        // ============================================================
+
+
+        // ============================================================
+        //  STAGE 1: SELLING LOOT & SURPLUS
+        // ============================================================
+        private static void ApplyStagingSell(
+        SPInventoryVM vm,
+        InventoryLogic invLogic,
+        SaleLootSettings settings,
+        int initialMerchantGold,
+        out int stagedUnits,
+        out long stagedValue,
+        out float stagedWeight)
+        {
+            stagedUnits = 0;
+            stagedValue = 0;
+            stagedWeight = 0f;
+            try
+            {
+                if (vm == null || vm.RightItemListVM == null || vm.RightItemListVM.Count == 0) return;
+                int goodsMinProfit = GetMinRequiredProfitType(settings.GoodsPriceCondition?.SelectedIndex ?? 0);
+                int foodMinProfit = GetMinRequiredProfitType(settings.FoodPriceCondition?.SelectedIndex ?? 1);
+
+                var lockedKeys = GetLockedKeys();
+                if (_processSellItemMethod == null)
+                {
+                    _processSellItemMethod = typeof(SPInventoryVM).GetMethod(
+                    "ProcessSellItem",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+                }
+                if (_processSellItemMethod == null)
+                {
+                    SaleLootLog.Write("ApplyStagingSell: could not resolve ProcessSellItem, abort.");
+                    return;
+                }
+
+                int rejectedNotTransferable = 0;
+                int rejectedLocked = 0;
+                int rejectedNotMerch = 0;
+                int rejectedTier = 0;
+                int rejectedSmelting = 0;
+                int rejectedProfit = 0;
+                int rejectedFoodReserve = 0;
+                int rejectedLockKey = 0;
+
+                var candidates = new ArrayList();
+                var allFoodEntries = new ArrayList();
+
+                foreach (var itemVM in vm.RightItemListVM)
+                {
+                    if (itemVM == null) continue;
+                    var eq = itemVM.ItemRosterElement.EquipmentElement;
+                    var item = eq.Item;
+                    if (item == null) continue;
+
+                    if (item.IsFood)
+                    {
+                        int fCount = 0;
+                        try { fCount = itemVM.ItemCount; } catch { }
+                        if (fCount <= 0) continue;
+                        int fPrice = 0;
+                        try { fPrice = itemVM.ItemCost; } catch { }
+                        bool isLocked = !itemVM.IsTransferable || itemVM.IsLocked || item.NotMerchandise || IsLocked(lockedKeys, itemVM.ItemRosterElement);
+                        bool toggleEnabled = settings.EnableFood && settings.IsFoodIdEnabled(item.StringId);
+                        string fKey = item.ItemCategory != null ? item.ItemCategory.StringId : item.StringId;
+                        allFoodEntries.Add(new FoodEntry
+                        {
+                            VM = itemVM,
+                            FoodKey = fKey ?? string.Empty,
+                            Count = fCount,
+                            Price = fPrice > 0 ? fPrice : 1,
+                            Reserved = 0,
+                            IsSellable = !isLocked && toggleEnabled && fPrice > 0
+                        });
+                        continue;
+                    }
+
+                    if (!itemVM.IsTransferable) { rejectedNotTransferable++; continue; }
+                    if (itemVM.IsLocked) { rejectedLocked++; continue; }
+                    if (item.NotMerchandise) { rejectedNotMerch++; continue; }
+
+                    var cat = GetCategory(item);
+                    if (cat == LootCategory.None) continue;
+
+                    if (cat == LootCategory.Goods || cat == LootCategory.Animal)
+                    {
+                        if (!settings.EnableGoods) continue;
+                        if (IsLocked(lockedKeys, itemVM.ItemRosterElement)) { rejectedLockKey++; continue; }
+                        if (!settings.IsGoodsIdEnabled(item.StringId)) continue;
+                        if (goodsMinProfit > -99 && itemVM.ProfitType < goodsMinProfit)
+                        {
+                            rejectedProfit++;
+                            continue;
+                        }
+                        int goodsPrice = 0;
+                        try { goodsPrice = itemVM.ItemCost; } catch { }
+                        if (goodsPrice <= 0) continue;
+                        int availGoods = 0;
+                        try { availGoods = itemVM.ItemCount; } catch { }
+                        if (availGoods <= 0) continue;
+
+                        candidates.Add(new Candidate
+                        {
+                            VM = itemVM,
+                            Price = goodsPrice,
+                            MaxSellCount = availGoods,
+                            UsePriceFilter = goodsMinProfit > -99,
+                            MinProfitType = goodsMinProfit
+                        });
+                        continue;
+                    }
+
+                    if (IsLocked(lockedKeys, itemVM.ItemRosterElement)) { rejectedLockKey++; continue; }
+                    int maxTier = GetMaxTier(cat, settings);
+                    int itemTier = GetTierForUi(item);
+                    bool passesTier = itemTier <= maxTier;
+                    bool shouldSell = passesTier;
+
+                    if (settings.EnableSmeltingFilter)
+                    {
+                        bool isSmeltable = TryGetSmeltingMaterials(item, out int[] materials);
+                        if (isSmeltable)
+                        {
+                            bool hasDesiredMaterial = HasAnyCheckedMaterial(materials, settings);
+                            if (hasDesiredMaterial && settings.ProtectCheckedMaterials)
+                            {
+                                shouldSell = false;
+                                rejectedSmelting++;
+                                continue;
+                            }
+                            if (!hasDesiredMaterial && !passesTier && settings.SellAboveTierIfNoMaterials)
+                            {
+                                shouldSell = true;
+                            }
+                        }
+                    }
+
+                    if (!shouldSell)
+                    {
+                        rejectedTier++;
+                        continue;
+                    }
+
+                    int price = 0;
+                    try { price = itemVM.ItemCost; } catch { }
+                    if (price <= 0) continue;
+                    int availEq = 0;
+                    try { availEq = itemVM.ItemCount; } catch { }
+                    if (availEq <= 0) continue;
+
+                    candidates.Add(new Candidate
+                    {
+                        VM = itemVM,
+                        Price = price,
+                        MaxSellCount = availEq,
+                        UsePriceFilter = false,
+                        MinProfitType = -99
+                    });
+                }
+
+                if (settings.EnableFood && allFoodEntries.Count > 0)
+                {
+                    EvaluateFoodSurplus(allFoodEntries, settings, foodMinProfit, candidates, ref rejectedFoodReserve, ref rejectedProfit);
+                }
+
+                if (candidates.Count == 0) return;
+                candidates.Sort();
+
+                foreach (object obj in candidates)
+                {
+                    var c = obj as Candidate;
+                    if (c == null || c.VM == null) continue;
+
+                    // Проверяем реальное золото города перед каждым предметом
+                    if (vm.LeftInventoryOwnerGold <= 0) break;
+
+                    int available = 0;
+                    try { available = c.VM.ItemCount; } catch { }
+                    int allowedCount = Math.Min(available, c.MaxSellCount);
+                    if (allowedCount <= 0) continue;
+
+                    var itemObj = c.VM.ItemRosterElement.EquipmentElement.Item;
+                    float unitWeight = itemObj != null && itemObj.Weight > 0f ? itemObj.Weight : 0f;
+
+                    int soldThisStack = 0;
+                    long stackCost = 0;
+                    bool stoppedByProfit = false;
+
+                    while (soldThisStack < allowedCount && vm.LeftInventoryOwnerGold > 0)
+                    {
+                        int realGold = vm.LeftInventoryOwnerGold;
+                        int curProfit = 0;
+                        int curUnitPrice = 0;
+                        try
+                        {
+                            curProfit = c.VM.ProfitType;
+                            curUnitPrice = c.VM.ItemCost;
+                        }
+                        catch { }
+
+                        if (c.UsePriceFilter && c.MinProfitType > -99 && curProfit < c.MinProfitType)
+                        {
+                            stoppedByProfit = true;
+                            break;
+                        }
+
+                        if (curUnitPrice <= 0 || curUnitPrice > realGold)
+                            break;
+
+                        int remainingAllowed = allowedCount - soldThisStack;
+                        int maxByBudget = Math.Min(remainingAllowed, realGold / curUnitPrice);
+                        if (maxByBudget <= 0) break;
+
+                        // Если фильтр цены включён и прибыль высокая — продаём по 10 шт., иначе по 1 шт.
+                        // Без фильтра цены продаём сразу весь доступный по бюджету кусок (но если уйдём в минус — откатим и добьём по 1 шт.)
+                        int step = (!c.UsePriceFilter)
+                            ? maxByBudget
+                            : ((maxByBudget > 20 && curProfit > c.MinProfitType) ? 10 : 1);
+
+                        try
+                        {
+                            int goldBefore = vm.LeftInventoryOwnerGold;
+                            c.VM.TransactionCount = step;
+                            _processSellItemMethod.Invoke(vm, new object[] { c.VM, false });
+                            int goldAfter = vm.LeftInventoryOwnerGold;
+                            // ЗАЩИТА: если золото города ушло в минус — откатываем сделку!
+                            if (goldAfter < 0)
+                            {
+                                c.VM.TransactionCount = step;
+                                c.VM.ExecuteBuy(step);
+                                // Если пытались продать пачку > 1 шт., пробуем продавать по 1 штуке в следующих итерациях
+                                if (step > 1)
+                                {
+                                    // Чтобы не зациклиться, если даже 1 штука не влезает, продадим вручную по 1 шт.
+                                    while (soldThisStack < allowedCount && vm.LeftInventoryOwnerGold > 0)
+                                    {
+                                        int gBeforeSingle = vm.LeftInventoryOwnerGold;
+                                        if (c.VM.ItemCost <= 0 || c.VM.ItemCost > gBeforeSingle) break;
+                                        c.VM.TransactionCount = 1;
+                                        _processSellItemMethod.Invoke(vm, new object[] { c.VM, false });
+                                        int gAfterSingle = vm.LeftInventoryOwnerGold;
+                                        if (gAfterSingle < 0)
+                                        {
+                                            c.VM.ExecuteBuySingle();
+                                            break;
+                                        }
+                                        soldThisStack += 1;
+                                        stackCost += (gBeforeSingle - gAfterSingle);
+                                    }
+                                }
+                                break;
+                            }
+                            long actualCost = goldBefore - goldAfter;
+                            soldThisStack += step;
+                            stackCost += actualCost;
+                            // Проверка цвета прибыли после продажи 1 штуки
+                            if (c.UsePriceFilter && c.MinProfitType > -99 && step == 1 && c.VM.ItemCount > 0 && c.VM.ProfitType < c.MinProfitType)
+                            {
+                                int gBeforeUndo = vm.LeftInventoryOwnerGold;
+                                c.VM.ExecuteBuySingle();
+                                int gAfterUndo = vm.LeftInventoryOwnerGold;
+                                soldThisStack -= 1;
+                                stackCost -= (gAfterUndo - gBeforeUndo);
+                                stoppedByProfit = true;
+                                break;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            SaleLootLog.Exc("ApplyStagingSell step invoke", ex);
+                            break;
+                        }
+                    }
+                    if (soldThisStack > 0)
+                    {
+                        stagedUnits += soldThisStack;
+                        stagedValue += stackCost;
+                        stagedWeight += soldThisStack * unitWeight;
+                    }
+                    if (stoppedByProfit && soldThisStack < allowedCount)
+                    {
+                        rejectedProfit++;
+                    }
+                }
+                if (stagedUnits > 0)
+                {
+                    Msg("{=SaleLoot_Msg_Staged}Staged {COUNT} items for sale ({GOLD} denars). Review and confirm in the trade window.",
+                    settings,
+                    "COUNT", stagedUnits.ToString(),
+                    "GOLD", stagedValue.ToString());
+                    SendSkippedSummary(
+                    settings,
+                    rejectedLocked + rejectedLockKey,
+                    rejectedNotMerch + rejectedNotTransferable,
+                    rejectedTier,
+                    rejectedSmelting,
+                    rejectedProfit,
+                    rejectedFoodReserve);
+                }
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("ApplyStagingSell", ex);
+            }
+        }
+
+
+
+
+
+
+
+        // ============================================================
+        //  STAGE 2: BUYING PROVISIONS
+        // ============================================================
+        private static void ApplyFoodBuying(
+        SPInventoryVM vm,
+        InventoryLogic invLogic,
+        SaleLootSettings settings,
+        bool isVillage,
+        long pendingSellIncome,
+        float freedSellWeight,
+        out int boughtUnits,
+        out long boughtValue)
+        {
+            boughtUnits = 0;
+            boughtValue = 0;
+            try
+            {
+                if (vm == null || vm.LeftItemListVM == null || vm.LeftItemListVM.Count == 0) return;
+                if (_processBuyItemMethod == null)
+                {
+                    _processBuyItemMethod = typeof(ItemVM).GetMethod(
+                    "ProcessBuyItem",
+                    BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                }
+                // Считаем доступное золото с учётом тумблера UseGoldReserve
+                long playerGold = 0;
+                try { playerGold = Hero.MainHero != null ? Hero.MainHero.Gold : 0; } catch { }
+                long effectiveGold = playerGold + pendingSellIncome;
+                long goldReserve = settings.UseGoldReserve ? settings.MinGoldReserve : 0;
+                long spendableGold = effectiveGold - goldReserve;
+                if (spendableGold <= 0)
+                {
+                    SaleLootLog.Write("ApplyFoodBuying: effectiveGold=" + effectiveGold + " <= goldReserve=" + goldReserve + ", skip buying.");
+                    return;
+                }
+                // Считаем свободный вес с учётом тумблера UseInventoryWeightLimit и освобождённого от продажи веса
+                float freeWeight = float.MaxValue;
+                if (settings.UseInventoryWeightLimit)
+                {
+                    try
+                    {
+                        if (MobileParty.MainParty != null)
+                        {
+                            float capacity = MobileParty.MainParty.InventoryCapacity;
+                            float currentWeight = Math.Max(0f, MobileParty.MainParty.TotalWeightCarried - freedSellWeight);
+                            float maxAllowedWeight = capacity * (settings.MaxInventoryWeightPercent / 100f);
+                            freeWeight = maxAllowedWeight - currentWeight;
+                        }
+                    }
+                    catch { }
+                    if (freeWeight <= 0.01f)
+                    {
+                        SaleLootLog.Write("ApplyFoodBuying: inventory weight limit reached (" + settings.MaxInventoryWeightPercent + "%), skip buying.");
+                        return;
+                    }
+                }
+                // Считаем, сколько каждого вида еды УЖЕ есть у игрока (после этапа продажи!)
+                var ownedFoodById = new Hashtable(StringComparer.Ordinal);
+                if (vm.RightItemListVM != null)
+                {
+                    foreach (var rItem in vm.RightItemListVM)
+                    {
+                        if (rItem == null) continue;
+                        var it = rItem.ItemRosterElement.EquipmentElement.Item;
+                        if (it == null || !it.IsFood) continue;
+                        int cnt = 0;
+                        try { cnt = rItem.ItemCount; } catch { }
+                        if (cnt <= 0) continue;
+                        string id = it.StringId ?? string.Empty;
+                        int prev = ownedFoodById.Contains(id) ? (int)ownedFoodById[id] : 0;
+                        ownedFoodById[id] = prev + cnt;
+                    }
+                }
+                float dailyConsumption = GetDailyFoodConsumption();
+                var buyCandidates = new ArrayList();
+                foreach (var leftItemVM in vm.LeftItemListVM)
+                {
+                    if (leftItemVM == null || !leftItemVM.IsTransferable) continue;
+                    var item = leftItemVM.ItemRosterElement.EquipmentElement.Item;
+                    if (item == null || !item.IsFood || item.NotMerchandise) continue;
+                    string id = item.StringId ?? string.Empty;
+                    if (!settings.TryGetFoodBuyRule(id, out int modeIndex, out int targetDays))
+                        continue;
+                    if (isVillage && settings.VillageIgnorePrice)
+                        modeIndex = 1;
+                    int targetUnits = (int)Math.Ceiling(dailyConsumption * targetDays);
+                    int alreadyOwned = ownedFoodById.Contains(id) ? (int)ownedFoodById[id] : 0;
+                    int needed = targetUnits - alreadyOwned;
+                    if (needed <= 0) continue;
+                    int availableAtMerchant = 0;
+                    try { availableAtMerchant = leftItemVM.ItemCount; } catch { }
+                    if (availableAtMerchant <= 0) continue;
+                    int unitPrice = 0;
+                    try { unitPrice = leftItemVM.ItemCost; } catch { }
+                    if (unitPrice <= 0) continue;
+                    if (!PassesBuyPriceCondition(leftItemVM, item, unitPrice, modeIndex))
+                        continue;
+                    buyCandidates.Add(new BuyCandidate
+                    {
+                        VM = leftItemVM,
+                        FoodId = id,
+                        Price = unitPrice,
+                        ModeIndex = modeIndex,
+                        NeededUnits = Math.Min(needed, availableAtMerchant)
+                    });
+                }
+                if (buyCandidates.Count == 0) return;
+                buyCandidates.Sort();
+                foreach (object obj in buyCandidates)
+                {
+                    var bc = obj as BuyCandidate;
+                    if (bc == null || bc.VM == null) continue;
+                    if (spendableGold <= 0 || (settings.UseInventoryWeightLimit && freeWeight <= 0.01f)) break;
+                    var item = bc.VM.ItemRosterElement.EquipmentElement.Item;
+                    float unitWeight = item != null && item.Weight > 0f ? item.Weight : 1f;
+                    int maxByWeight = settings.UseInventoryWeightLimit
+                    ? (int)Math.Floor(freeWeight / unitWeight)
+                    : int.MaxValue;
+                    if (maxByWeight <= 0) continue;
+                    int limitUnits = Math.Min(bc.NeededUnits, maxByWeight);
+                    int boughtThisStack = 0;
+                    long stackCost = 0;
+                    while (boughtThisStack < limitUnits && spendableGold > 0 && (!settings.UseInventoryWeightLimit || freeWeight >= unitWeight))
+                    {
+                        int curUnitPrice = 0;
+                        try { curUnitPrice = bc.VM.ItemCost; } catch { }
+                        if (curUnitPrice <= 0 || curUnitPrice > spendableGold) break;
+                        if (!PassesBuyPriceCondition(bc.VM, item, curUnitPrice, bc.ModeIndex))
+                            break;
+                        int remainingUnits = limitUnits - boughtThisStack;
+                        int maxByGold = (int)Math.Min((long)remainingUnits, spendableGold / curUnitPrice);
+                        int maxByW = settings.UseInventoryWeightLimit
+                        ? (int)Math.Floor(freeWeight / unitWeight)
+                        : int.MaxValue;
+                        int maxStep = Math.Min(maxByGold, maxByW);
+                        if (maxStep <= 0) break;
+                        int step = (maxStep > 20 && bc.ModeIndex >= 3 && bc.VM.ProfitType >= 2) ? 10 : 1;
+                        try
+                        {
+                            long stepCost = (long)step * curUnitPrice;
+                            if (invLogic != null)
+                            {
+                                try
+                                {
+                                    int exact = invLogic.GetItemTotalPrice(bc.VM.ItemRosterElement, step, out _, true);
+                                    if (exact > 0) stepCost = exact;
+                                }
+                                catch { }
+                            }
+                            if (stepCost > spendableGold)
+                            {
+                                step = 1;
+                                stepCost = curUnitPrice;
+                                if (stepCost > spendableGold) break;
+                            }
+                            bc.VM.TransactionCount = step;
+                            if (_processBuyItemMethod != null)
+                                _processBuyItemMethod.Invoke(null, new object[] { bc.VM, false });
+                            else
+                                bc.VM.ExecuteBuy(step);
+                            boughtThisStack += step;
+                            stackCost += stepCost;
+                            spendableGold -= stepCost;
+                            if (settings.UseInventoryWeightLimit)
+                                freeWeight -= (step * unitWeight);
+                            if (step == 1)
+                            {
+                                int nextPrice = 0;
+                                try { nextPrice = bc.VM.ItemCost; } catch { }
+                                if (nextPrice > 0 && !PassesBuyPriceCondition(bc.VM, item, nextPrice, bc.ModeIndex))
+                                {
+                                    bc.VM.ExecuteSellSingle();
+                                    boughtThisStack -= 1;
+                                    stackCost -= stepCost;
+                                    spendableGold += stepCost;
+                                    if (settings.UseInventoryWeightLimit)
+                                        freeWeight += unitWeight;
+                                    break;
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            SaleLootLog.Exc("ApplyFoodBuying step invoke", ex);
+                            break;
+                        }
+                    }
+                    if (boughtThisStack > 0)
+                    {
+                        boughtUnits += boughtThisStack;
+                        boughtValue += stackCost;
+                        SaleLootLog.Write("  [food-buy] " + bc.VM.ItemDescription + ": bought " + boughtThisStack + " units for " + stackCost + " denars");
+                    }
+                }
+                if (boughtUnits > 0)
+                {
+                    Msg("{=SaleLoot_Msg_BoughtFood}Staged {COUNT} provisions to buy ({GOLD} denars).",
+                    settings,
+                    "COUNT", boughtUnits.ToString(),
+                    "GOLD", boughtValue.ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("ApplyFoodBuying", ex);
+            }
+        }
+        private static bool PassesBuyPriceCondition(SPItemVM itemVM, ItemObject item, int currentUnitPrice, int modeIndex)
+        {
+            if (itemVM == null || item == null || currentUnitPrice <= 0) return false;
+            if (modeIndex == 1)
+            {
+                int baseMarketValue = item.Value > 0 ? item.Value : 1;
+                return currentUnitPrice <= baseMarketValue * 2;
+            }
+            int minProfit = GetMinRequiredProfitType(modeIndex - 1);
+            return itemVM.ProfitType >= minProfit;
+        }
+        // ============================================================
+        //  SMART CHAT SUMMARY
+        // ============================================================
+        private static void SendSkippedSummary(
+        SaleLootSettings settings,
+        int lockedCount,
+        int notForSaleCount,
+        int overTierCount,
+        int smeltingCount,
+        int profitCount,
+        int foodReserveCount)
+        {
+            if (settings != null && !settings.ShowMessages) return;
+            var parts = new ArrayList();
+            if (lockedCount > 0)
+                parts.Add(FormatPart("{=SaleLoot_Skip_Locked}{N} locked", lockedCount));
+            if (notForSaleCount > 0)
+                parts.Add(FormatPart("{=SaleLoot_Skip_NotForSale}{N} not-for-sale", notForSaleCount));
+            if (overTierCount > 0)
+                parts.Add(FormatPart("{=SaleLoot_Skip_OverTier}{N} over tier", overTierCount));
+            if (smeltingCount > 0)
+                parts.Add(FormatPart("{=SaleLoot_Skip_Smelt}{N} for smelting", smeltingCount));
+            if (profitCount > 0)
+                parts.Add(FormatPart("{=SaleLoot_Skip_Profit}{N} low profit", profitCount));
+            if (foodReserveCount > 0)
+                parts.Add(FormatPart("{=SaleLoot_Skip_Food}{N} food reserve", foodReserveCount));
+            if (parts.Count == 0) return;
+            var joined = string.Join(", ", (string[])parts.ToArray(typeof(string)));
+            Msg("{=SaleLoot_Msg_SkippedDynamic}Skipped: {DETAILS}.", settings, "DETAILS", joined);
+        }
+        private static string FormatPart(string template, int count)
+        {
+            var to = new TextObject(template);
+            to.SetTextVariable("N", count.ToString());
+            return to.ToString();
+        }
+        // ============================================================
+        //  FOOD SURPLUS EVALUATION
+        // ============================================================
+        private static void EvaluateFoodSurplus(
+        ArrayList allFoodEntries,
+        SaleLootSettings settings,
+        int foodMinProfit,
+        ArrayList candidates,
+        ref int rejectedFoodReserve,
+        ref int rejectedProfit)
+        {
+            try
+            {
+                float dailyConsumption = GetDailyFoodConsumption();
+                int requiredTotalFood = (int)Math.Ceiling(dailyConsumption * settings.KeepFoodDays);
+                allFoodEntries.Sort();
+                int protectedTypesGoal = settings.KeepFoodVarietyCount;
+                int minPerType = settings.MinPerFoodType;
+                var protectedCategories = new Hashtable(StringComparer.Ordinal);
+                if (protectedTypesGoal > 0 && minPerType > 0)
+                {
+                    for (int i = allFoodEntries.Count - 1; i >= 0; i--)
+                    {
+                        var fe = allFoodEntries[i] as FoodEntry;
+                        if (fe == null || fe.Count <= 0) continue;
+                        if (!protectedCategories.Contains(fe.FoodKey))
+                        {
+                            if (protectedCategories.Count >= protectedTypesGoal)
+                                continue;
+                            protectedCategories[fe.FoodKey] = 0;
+                        }
+                        int alreadyReservedForKey = (int)protectedCategories[fe.FoodKey];
+                        int needForKey = minPerType - alreadyReservedForKey;
+                        if (needForKey > 0)
+                        {
+                            int take = Math.Min(fe.Count - fe.Reserved, needForKey);
+                            if (take > 0)
+                            {
+                                fe.Reserved += take;
+                                protectedCategories[fe.FoodKey] = alreadyReservedForKey + take;
+                            }
+                        }
+                    }
+                }
+                int currentReservedTotal = 0;
+                for (int i = 0; i < allFoodEntries.Count; i++)
+                {
+                    var fe = allFoodEntries[i] as FoodEntry;
+                    if (fe != null) currentReservedTotal += fe.Reserved;
+                }
+                int extraNeededForDays = requiredTotalFood - currentReservedTotal;
+                if (extraNeededForDays > 0)
+                {
+                    for (int i = 0; i < allFoodEntries.Count && extraNeededForDays > 0; i++)
+                    {
+                        var fe = allFoodEntries[i] as FoodEntry;
+                        if (fe == null) continue;
+                        int free = fe.Count - fe.Reserved;
+                        if (free > 0)
+                        {
+                            int take = Math.Min(free, extraNeededForDays);
+                            fe.Reserved += take;
+                            extraNeededForDays -= take;
+                        }
+                    }
+                }
+                for (int i = 0; i < allFoodEntries.Count; i++)
+                {
+                    var fe = allFoodEntries[i] as FoodEntry;
+                    if (fe == null || fe.VM == null) continue;
+                    int surplus = fe.Count - fe.Reserved;
+                    if (fe.Reserved > 0 && fe.IsSellable)
+                    {
+                        rejectedFoodReserve++;
+                    }
+                    if (!fe.IsSellable || surplus <= 0) continue;
+                    if (foodMinProfit > -99 && fe.VM.ProfitType < foodMinProfit)
+                    {
+                        rejectedProfit++;
+                        continue;
+                    }
+                    candidates.Add(new Candidate
+                    {
+                        VM = fe.VM,
+                        Price = fe.Price,
+                        MaxSellCount = surplus,
+                        UsePriceFilter = foodMinProfit > -99,
+                        MinProfitType = foodMinProfit
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("EvaluateFoodSurplus", ex);
+            }
+        }
+        // ============================================================
+        //  SMELTING / CATEGORY / TIER / LOCKS
+        // ============================================================
+        private static bool TryGetSmeltingMaterials(ItemObject item, out int[] materials)
+        {
+            materials = null;
+            if (item == null) return false;
+            try
+            {
+                var smithingModel = Campaign.Current?.Models?.SmithingModel;
+                if (smithingModel == null) return false;
+                materials = smithingModel.GetSmeltingOutputForItem(item);
+                if (materials == null || materials.Length < 8) return false;
+                for (int i = 0; i <= 7; i++)
+                {
+                    if (materials[i] > 0)
+                        return true;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("TryGetSmeltingMaterials", ex);
+                return false;
+            }
+        }
+        private static bool HasAnyCheckedMaterial(int[] materials, SaleLootSettings s)
+        {
+            if (materials == null || materials.Length < 8 || s == null) return false;
+            if (s.SmeltCrudeIron && materials[1] > 0) return true;
+            if (s.SmeltWroughtIron && materials[2] > 0) return true;
+            if (s.SmeltIron && materials[3] > 0) return true;
+            if (s.SmeltSteel && materials[4] > 0) return true;
+            if (s.SmeltFineSteel && materials[5] > 0) return true;
+            if (s.SmeltThamaskeneSteel && materials[6] > 0) return true;
+            if (s.SmeltHardwood && materials[7] > 0) return true;
+            return false;
+        }
+        private static LootCategory GetCategory(ItemObject item)
+        {
+            if (item == null) return LootCategory.None;
+            var t = item.ItemType;
+            switch (t)
+            {
+                case ItemObject.ItemTypeEnum.OneHandedWeapon:
+                case ItemObject.ItemTypeEnum.TwoHandedWeapon:
+                case ItemObject.ItemTypeEnum.Polearm:
+                    return LootCategory.Weapon;
+                case ItemObject.ItemTypeEnum.Bow:
+                case ItemObject.ItemTypeEnum.Crossbow:
+                case ItemObject.ItemTypeEnum.Arrows:
+                case ItemObject.ItemTypeEnum.Bolts:
+                case ItemObject.ItemTypeEnum.Thrown:
+                case ItemObject.ItemTypeEnum.Shield:
+                case ItemObject.ItemTypeEnum.Sling:
+                case ItemObject.ItemTypeEnum.SlingStones:
+                case ItemObject.ItemTypeEnum.Pistol:
+                case ItemObject.ItemTypeEnum.Musket:
+                case ItemObject.ItemTypeEnum.Bullets:
+                    return LootCategory.Ammo;
+                case ItemObject.ItemTypeEnum.HeadArmor:
+                case ItemObject.ItemTypeEnum.BodyArmor:
+                case ItemObject.ItemTypeEnum.ChestArmor:
+                case ItemObject.ItemTypeEnum.LegArmor:
+                case ItemObject.ItemTypeEnum.HandArmor:
+                case ItemObject.ItemTypeEnum.Cape:
+                    return LootCategory.Armor;
+                case ItemObject.ItemTypeEnum.HorseHarness:
+                    return LootCategory.HorseArmor;
+                case ItemObject.ItemTypeEnum.Goods:
+                    return LootCategory.Goods;
+                case ItemObject.ItemTypeEnum.Animal:
+                    return LootCategory.Animal;
+            }
+            switch (t.ToString())
+            {
+                case "OneHandedWeapon":
+                case "TwoHandedWeapon":
+                case "Polearm":
+                    return LootCategory.Weapon;
+                case "Bow":
+                case "Crossbow":
+                case "Arrows":
+                case "Bolts":
+                case "Thrown":
+                case "Shield":
+                case "Sling":
+                case "SlingStones":
+                case "Pistol":
+                case "Musket":
+                case "Bullets":
+                    return LootCategory.Ammo;
+                case "HeadArmor":
+                case "BodyArmor":
+                case "ChestArmor":
+                case "LegArmor":
+                case "HandArmor":
+                case "Cape":
+                    return LootCategory.Armor;
+                case "HorseHarness":
+                case "HorseArmor":
+                    return LootCategory.HorseArmor;
+                case "Goods":
+                    return LootCategory.Goods;
+                case "Animal":
+                    return LootCategory.Animal;
+                default:
+                    return LootCategory.None;
+            }
+        }
+        private static int GetTierForUi(ItemObject item)
+        {
+            if (item == null) return 0;
+            try
+            {
+                string s = item.Tier.ToString();
+                if (s.Length > 4 && s.StartsWith("Tier", StringComparison.Ordinal) && int.TryParse(s.Substring(4), out int n))
+                    return n;
+                return (int)item.Tier + 1;
+            }
+            catch
+            {
+                try { return (int)item.Tier + 1; } catch { return 0; }
+            }
+        }
+        private static int GetMaxTier(LootCategory cat, SaleLootSettings s)
+        {
+            if (s == null) return -1;
+            switch (cat)
+            {
+                case LootCategory.Weapon: return s.MaxWeaponTier;
+                case LootCategory.Ammo: return s.MaxAmmoTier;
+                case LootCategory.Armor: return s.MaxArmorTier;
+                case LootCategory.HorseArmor: return s.MaxHorseArmorTier;
+                case LootCategory.Goods:
+                case LootCategory.Animal: return int.MaxValue;
+                default: return -1;
+            }
+        }
+        private static Hashtable GetLockedKeys()
+        {
+            var set = new Hashtable(StringComparer.Ordinal);
+            try
+            {
+                var campaign = Campaign.Current;
+                if (campaign == null) return set;
+                var getBehaviorGeneric = typeof(Campaign).GetMethod("GetCampaignBehavior", Type.EmptyTypes);
+                if (getBehaviorGeneric == null) return set;
+                var getTrackerMethod = getBehaviorGeneric.MakeGenericMethod(typeof(IViewDataTracker));
+                var tracker = getTrackerMethod.Invoke(campaign, null);
+                if (tracker == null) return set;
+                var mi = tracker.GetType().GetMethod("InventoryGetLocks")
+                ?? tracker.GetType().GetMethod("GetInventoryLocks");
+                if (mi == null) return set;
+                var ids = mi.Invoke(tracker, null) as IEnumerable;
+                if (ids == null) return set;
+                foreach (var id in ids)
+                {
+                    if (id is string str && !string.IsNullOrWhiteSpace(str))
+                        set[str] = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("GetLockedKeys", ex);
+            }
+            return set;
+        }
+        private static bool IsLocked(Hashtable keys, ItemRosterElement e)
+        {
+            if (keys == null || keys.Count == 0) return false;
+            try
+            {
+                var item = e.EquipmentElement.Item;
+                if (item == null) return false;
+                string baseKey = item.StringId ?? string.Empty;
+                string modId = e.EquipmentElement.ItemModifier?.StringId;
+                string modKey = baseKey + (modId ?? string.Empty);
+                return keys.Contains(baseKey) || (modKey.Length > 0 && keys.Contains(modKey));
+            }
+            catch
+            {
+                return false;
+            }
+        }
+        private static void Msg(string text, SaleLootSettings settings, params string[] keyValues)
+        {
+            try
+            {
+                var to = new TextObject(text);
+                if (keyValues != null)
+                {
+                    for (int i = 0; i + 1 < keyValues.Length; i += 2)
+                        to.SetTextVariable(keyValues[i], keyValues[i + 1]);
+                }
+                string final = to.ToString();
+                SaleLootLog.Write("[CHAT] " + final);
+                if (settings != null && !settings.ShowMessages) return;
+                InformationManager.DisplayMessage(new InformationMessage(final, Colors.Yellow));
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("Msg", ex);
+            }
+        }
+    }
+}
+
+
+// ======================================================================
+// FILE: SaleLoot_Patches.cs
+// ======================================================================
+
+using HarmonyLib;
+using System;
+using TaleWorlds.CampaignSystem.ViewModelCollection.Inventory;
+
+namespace SaleLoot
+{
+    [HarmonyPatch(typeof(SPInventoryVM), "InitializeInventory")]
+    internal static class Patch_InitializeInventory
+    {
+        [HarmonyPostfix]
+        private static void Postfix(SPInventoryVM __instance)
+        {
+            try { SaleLootLogic.OnInventoryReady(__instance, "InitializeInventory"); }
+            catch (Exception ex) { SaleLootLog.Exc("Postfix_InitializeInventory", ex); }
+        }
+    }
+
+    [HarmonyPatch(typeof(SPInventoryVM), "OnFinalize")]
+    internal static class Patch_OnFinalize
+    {
+        [HarmonyPostfix]
+        private static void Postfix()
+        {
+            try { SaleLootLogic.ClearPendingStage("SPInventoryVM.OnFinalize"); }
+            catch (Exception ex) { SaleLootLog.Exc("Postfix_OnFinalize", ex); }
+        }
+    }
+}
+
+
+// ======================================================================
+// FILE: SaleLoot_Settings.cs
+// ======================================================================
+
+using MCM.Abstractions.Attributes;
+using MCM.Abstractions.Attributes.v2;
+using MCM.Abstractions.Base.Global;
+using MCM.Common;
+using System;
+using TaleWorlds.Localization;
+
+namespace SaleLoot
+{
+    // ВАЖНО: замени [SaleLootSettings] на угловые скобки
+    public class SaleLootSettings : AttributeGlobalSettings<SaleLootSettings>
+    {
+        public override string Id => "SaleLoot.Settings";
+        public override string DisplayName => new TextObject("{=SaleLoot_ModName}Sale Loot").ToString();
+        public override string FolderName => "SaleLoot";
+        public override string FormatType => "json2";
+
+        private static string[] CreateSellPriceOptions()
+        {
+            return new string[]
+            {
+                "{=SaleLoot_PriceMode_Any}Any price",
+                "{=SaleLoot_PriceMode_NotLoss}Not below average (white / green)",
+                "{=SaleLoot_PriceMode_Profit}Above average (green)",
+                "{=SaleLoot_PriceMode_HighProfit}High profit only (bright green)"
+            };
+        }
+
+        private static string[] CreateBuyPriceOptions()
+        {
+            return new string[]
+            {
+                "{=SaleLoot_BuyMode_Disabled}Do not buy",
+                "{=SaleLoot_BuyMode_Any}Any price (up to 2x market)",
+                "{=SaleLoot_BuyMode_NotLoss}Not above average (white / green)",
+                "{=SaleLoot_BuyMode_Profit}Below average (green)",
+                "{=SaleLoot_BuyMode_HighProfit}Bargain only (bright green)"
+            };
+        }
+
+        // ============================================================
+        //  TIERS & GENERAL (GroupOrder = 0)
+        // ============================================================
+
+        private bool _enabled = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
+        [SettingPropertyBool("{=SaleLoot_Enabled_Name}Enable mod", Order = -1,
+            RequireRestart = false, IsToggle = true,
+            HintText = "{=SaleLoot_Enabled_Hint}Turn the mod on or off. When off, the 'Sell Loot' menu option is hidden and nothing else happens.")]
+        public bool Enabled
+        {
+            get => _enabled;
+            set { if (_enabled != value) { _enabled = value; OnPropertyChanged(nameof(Enabled)); } }
+        }
+
+        private int _maxWeaponTier = 4;
+        [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
+        [SettingPropertyInteger("{=SaleLoot_MaxWeaponTier_Name}Max weapon tier", 1, 6, "0", Order = 0,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_MaxWeaponTier_Hint}Weapons of this tier and below will be sold. Weapons above will be kept.")]
+        public int MaxWeaponTier
+        {
+            get => Clamp(_maxWeaponTier, 1, 6);
+            set { int v = Clamp(value, 1, 6); if (_maxWeaponTier != v) { _maxWeaponTier = v; OnPropertyChanged(nameof(MaxWeaponTier)); } }
+        }
+
+        private int _maxAmmoTier = 4;
+        [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
+        [SettingPropertyInteger("{=SaleLoot_MaxAmmoTier_Name}Max ammo tier", 1, 6, "0", Order = 1,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_MaxAmmoTier_Hint}Bows, crossbows, arrows, bolts, thrown weapons and shields of this tier and below will be sold.")]
+        public int MaxAmmoTier
+        {
+            get => Clamp(_maxAmmoTier, 1, 6);
+            set { int v = Clamp(value, 1, 6); if (_maxAmmoTier != v) { _maxAmmoTier = v; OnPropertyChanged(nameof(MaxAmmoTier)); } }
+        }
+
+        private int _maxArmorTier = 4;
+        [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
+        [SettingPropertyInteger("{=SaleLoot_MaxArmorTier_Name}Max armor tier", 1, 6, "0", Order = 2,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_MaxArmorTier_Hint}Armor of this tier and below will be sold. Armor above will be kept.")]
+        public int MaxArmorTier
+        {
+            get => Clamp(_maxArmorTier, 1, 6);
+            set { int v = Clamp(value, 1, 6); if (_maxArmorTier != v) { _maxArmorTier = v; OnPropertyChanged(nameof(MaxArmorTier)); } }
+        }
+
+        private int _maxHorseArmorTier = 4;
+        [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
+        [SettingPropertyInteger("{=SaleLoot_MaxHorseArmorTier_Name}Max horse armor tier", 1, 6, "0", Order = 3,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_MaxHorseArmorTier_Hint}Horse armor / harness of this tier and below will be sold. Above will be kept.")]
+        public int MaxHorseArmorTier
+        {
+            get => Clamp(_maxHorseArmorTier, 1, 6);
+            set { int v = Clamp(value, 1, 6); if (_maxHorseArmorTier != v) { _maxHorseArmorTier = v; OnPropertyChanged(nameof(MaxHorseArmorTier)); } }
+        }
+
+        private bool _showMessages = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
+        [SettingPropertyBool("{=SaleLoot_ShowMessages_Name}Chat Messages", Order = 10,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_ShowMessages_Hint}Show SaleLoot results in the in-game chat.")]
+        public bool ShowMessages
+        {
+            get => _showMessages;
+            set { if (_showMessages != value) { _showMessages = value; OnPropertyChanged(nameof(ShowMessages)); } }
+        }
+
+        private bool _verboseLog = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Tiers}Tiers", GroupOrder = 0)]
+        [SettingPropertyBool("{=SaleLoot_VerboseLog_Name}Verbose log file", Order = 11,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_VerboseLog_Hint}Write every step to Configs/SaleLoot/saleloot.log. Very verbose. For diagnostics.")]
+        public bool VerboseLog
+        {
+            get => _verboseLog;
+            set { if (_verboseLog != value) { _verboseLog = value; OnPropertyChanged(nameof(VerboseLog)); } }
+        }
+
+        // ============================================================
+        //  SMELTING MATERIALS (GroupOrder = 1)
+        // ============================================================
+
+        private bool _enableSmeltingFilter = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_EnableSmelting_Name}Enable smelting materials filter", Order = -3,
+            RequireRestart = false, IsToggle = true)]
+        public bool EnableSmeltingFilter
+        {
+            get => _enableSmeltingFilter;
+            set { if (_enableSmeltingFilter != value) { _enableSmeltingFilter = value; OnPropertyChanged(nameof(EnableSmeltingFilter)); } }
+        }
+
+        private bool _protectCheckedMaterials = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_ProtectSmelting_Name}Keep items giving checked materials", Order = -2,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_ProtectSmelting_Hint}Keep an item of any tier if smelting it yields at least one checked material.")]
+        public bool ProtectCheckedMaterials
+        {
+            get => _protectCheckedMaterials;
+            set { if (_protectCheckedMaterials != value) { _protectCheckedMaterials = value; OnPropertyChanged(nameof(ProtectCheckedMaterials)); } }
+        }
+
+        private bool _sellAboveTierIfNoMaterials = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_SellNoMaterials_Name}Sell items of any tier without checked materials", Order = -1,
+            RequireRestart = false,
+            HintText = "{=SaleLoot_SellNoMaterials_Hint}Sell a smeltable item of any tier if smelting it yields none of the checked materials.")]
+        public bool SellAboveTierIfNoMaterials
+        {
+            get => _sellAboveTierIfNoMaterials;
+            set { if (_sellAboveTierIfNoMaterials != value) { _sellAboveTierIfNoMaterials = value; OnPropertyChanged(nameof(SellAboveTierIfNoMaterials)); } }
+        }
+
+        private bool _smeltHardwood = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Smelt_Wood_Name}Hardwood", Order = 0, RequireRestart = false)]
+        public bool SmeltHardwood { get => _smeltHardwood; set { if (_smeltHardwood != value) { _smeltHardwood = value; OnPropertyChanged(nameof(SmeltHardwood)); } } }
+
+        private bool _smeltCrudeIron = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Smelt_Iron1_Name}Crude Iron", Order = 1, RequireRestart = false)]
+        public bool SmeltCrudeIron { get => _smeltCrudeIron; set { if (_smeltCrudeIron != value) { _smeltCrudeIron = value; OnPropertyChanged(nameof(SmeltCrudeIron)); } } }
+
+        private bool _smeltWroughtIron = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Smelt_Iron2_Name}Wrought Iron", Order = 2, RequireRestart = false)]
+        public bool SmeltWroughtIron { get => _smeltWroughtIron; set { if (_smeltWroughtIron != value) { _smeltWroughtIron = value; OnPropertyChanged(nameof(SmeltWroughtIron)); } } }
+
+        private bool _smeltIron = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Smelt_Iron3_Name}Iron", Order = 3, RequireRestart = false)]
+        public bool SmeltIron { get => _smeltIron; set { if (_smeltIron != value) { _smeltIron = value; OnPropertyChanged(nameof(SmeltIron)); } } }
+
+        private bool _smeltSteel = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Smelt_Iron4_Name}Steel", Order = 4, RequireRestart = false)]
+        public bool SmeltSteel { get => _smeltSteel; set { if (_smeltSteel != value) { _smeltSteel = value; OnPropertyChanged(nameof(SmeltSteel)); } } }
+        private bool _smeltFineSteel = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Smelt_Iron5_Name}Fine Steel", Order = 5, RequireRestart = false)]
+        public bool SmeltFineSteel { get => _smeltFineSteel; set { if (_smeltFineSteel != value) { _smeltFineSteel = value; OnPropertyChanged(nameof(SmeltFineSteel)); } } }
+        private bool _smeltThamaskeneSteel = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Smelting}Smelting", GroupOrder = 1)]
+        [SettingPropertyBool("{=SaleLoot_Smelt_Iron6_Name}Thamaskene Steel", Order = 6, RequireRestart = false)]
+        public bool SmeltThamaskeneSteel { get => _smeltThamaskeneSteel; set { if (_smeltThamaskeneSteel != value) { _smeltThamaskeneSteel = value; OnPropertyChanged(nameof(SmeltThamaskeneSteel)); } } }
+        // ============================================================
+        //  GOODS + ANIMALS (GroupOrder = 2)
+        // ============================================================
+        private bool _enableGoods = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_EnableGoods_Name}Sell goods", Order = -2,
+        RequireRestart = false, IsToggle = true,
+        HintText = "{=SaleLoot_EnableGoods_Hint}Turn on or off the whole Goods section. When off, no goods are ever sold, regardless of individual toggles.")]
+        public bool EnableGoods
+        {
+            get => _enableGoods;
+            set { if (_enableGoods != value) { _enableGoods = value; OnPropertyChanged(nameof(EnableGoods)); } }
+        }
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _goodsPriceCondition = new Dropdown<string>(CreateSellPriceOptions(), selectedIndex: 2);
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyDropdown("{=SaleLoot_GoodsPriceMode_Name}Price condition", Order = -1,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_GoodsPriceMode_Hint}Minimum profit color required to sell checked goods. Requires the Trade perk 'Appraiser' (level 25) to evaluate market prices; without it, all prices are treated as average.")]
+        public Dropdown<string> GoodsPriceCondition
+        {
+            get => _goodsPriceCondition;
+            set { if (_goodsPriceCondition != value) { _goodsPriceCondition = value; OnPropertyChanged(nameof(GoodsPriceCondition)); } }
+        }
+        private bool _goodWool = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_wool_Name}Wool", Order = 0, RequireRestart = false)]
+        public bool GoodWool { get => _goodWool; set { if (_goodWool != value) { _goodWool = value; OnPropertyChanged(nameof(GoodWool)); } } }
+        private bool _goodSilver = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_silver_Name}Silver Ore", Order = 1, RequireRestart = false)]
+        public bool GoodSilver { get => _goodSilver; set { if (_goodSilver != value) { _goodSilver = value; OnPropertyChanged(nameof(GoodSilver)); } } }
+        private bool _goodJewelry = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_jewelry_Name}Jewelry", Order = 2, RequireRestart = false)]
+        public bool GoodJewelry { get => _goodJewelry; set { if (_goodJewelry != value) { _goodJewelry = value; OnPropertyChanged(nameof(GoodJewelry)); } } }
+        private bool _goodSalt = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_salt_Name}Salt", Order = 3, RequireRestart = false)]
+        public bool GoodSalt { get => _goodSalt; set { if (_goodSalt != value) { _goodSalt = value; OnPropertyChanged(nameof(GoodSalt)); } } }
+        private bool _goodSpice = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_spice_Name}Spice", Order = 4, RequireRestart = false)]
+        public bool GoodSpice { get => _goodSpice; set { if (_goodSpice != value) { _goodSpice = value; OnPropertyChanged(nameof(GoodSpice)); } } }
+        private bool _goodCotton = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_cotton_Name}Raw Silk", Order = 5, RequireRestart = false)]
+        public bool GoodCotton { get => _goodCotton; set { if (_goodCotton != value) { _goodCotton = value; OnPropertyChanged(nameof(GoodCotton)); } } }
+        private bool _goodFlax = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_flax_Name}Flax", Order = 6, RequireRestart = false)]
+        public bool GoodFlax { get => _goodFlax; set { if (_goodFlax != value) { _goodFlax = value; OnPropertyChanged(nameof(GoodFlax)); } } }
+        private bool _goodClay = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_clay_Name}Clay", Order = 7, RequireRestart = false)]
+        public bool GoodClay { get => _goodClay; set { if (_goodClay != value) { _goodClay = value; OnPropertyChanged(nameof(GoodClay)); } } }
+        private bool _goodPottery = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_pottery_Name}Pottery", Order = 8, RequireRestart = false)]
+        public bool GoodPottery { get => _goodPottery; set { if (_goodPottery != value) { _goodPottery = value; OnPropertyChanged(nameof(GoodPottery)); } } }
+        private bool _goodLinen = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_linen_Name}Linen", Order = 9, RequireRestart = false)]
+        public bool GoodLinen { get => _goodLinen; set { if (_goodLinen != value) { _goodLinen = value; OnPropertyChanged(nameof(GoodLinen)); } } }
+        private bool _goodLeather = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_leather_Name}Leather", Order = 10, RequireRestart = false)]
+        public bool GoodLeather { get => _goodLeather; set { if (_goodLeather != value) { _goodLeather = value; OnPropertyChanged(nameof(GoodLeather)); } } }
+        private bool _goodVelvet = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_velvet_Name}Velvet", Order = 11, RequireRestart = false)]
+        public bool GoodVelvet { get => _goodVelvet; set { if (_goodVelvet != value) { _goodVelvet = value; OnPropertyChanged(nameof(GoodVelvet)); } } }
+        private bool _goodWine = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_wine_Name}Wine", Order = 12, RequireRestart = false)]
+        public bool GoodWine { get => _goodWine; set { if (_goodWine != value) { _goodWine = value; OnPropertyChanged(nameof(GoodWine)); } } }
+        private bool _goodOil = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_oil_Name}Oil", Order = 13, RequireRestart = false)]
+        public bool GoodOil { get => _goodOil; set { if (_goodOil != value) { _goodOil = value; OnPropertyChanged(nameof(GoodOil)); } } }
+        private bool _goodFur = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_fur_Name}Fur", Order = 14, RequireRestart = false)]
+        public bool GoodFur { get => _goodFur; set { if (_goodFur != value) { _goodFur = value; OnPropertyChanged(nameof(GoodFur)); } } }
+        private bool _goodHardwood = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_hardwood_Name}Hardwood", Order = 15, RequireRestart = false)]
+        public bool GoodHardwood { get => _goodHardwood; set { if (_goodHardwood != value) { _goodHardwood = value; OnPropertyChanged(nameof(GoodHardwood)); } } }
+        private bool _goodCharcoal = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_charcoal_Name}Charcoal", Order = 16, RequireRestart = false)]
+        public bool GoodCharcoal { get => _goodCharcoal; set { if (_goodCharcoal != value) { _goodCharcoal = value; OnPropertyChanged(nameof(GoodCharcoal)); } } }
+        private bool _goodIronOre = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_iron_ore_Name}Iron Ore", Order = 17, RequireRestart = false)]
+        public bool GoodIronOre { get => _goodIronOre; set { if (_goodIronOre != value) { _goodIronOre = value; OnPropertyChanged(nameof(GoodIronOre)); } } }
+        private bool _goodIron = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_iron_Name}Iron", Order = 18, RequireRestart = false)]
+        public bool GoodIron { get => _goodIron; set { if (_goodIron != value) { _goodIron = value; OnPropertyChanged(nameof(GoodIron)); } } }
+        private bool _goodSteel = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_steel_Name}Steel", Order = 19, RequireRestart = false)]
+        public bool GoodSteel { get => _goodSteel; set { if (_goodSteel != value) { _goodSteel = value; OnPropertyChanged(nameof(GoodSteel)); } } }
+        private bool _goodFineSteel = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_fine_steel_Name}Fine Steel", Order = 20, RequireRestart = false)]
+        public bool GoodFineSteel { get => _goodFineSteel; set { if (_goodFineSteel != value) { _goodFineSteel = value; OnPropertyChanged(nameof(GoodFineSteel)); } } }
+        private bool _goodThamaskeneSteel = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_thamaskene_steel_Name}Thamaskene Steel", Order = 21, RequireRestart = false)]
+        public bool GoodThamaskeneSteel { get => _goodThamaskeneSteel; set { if (_goodThamaskeneSteel != value) { _goodThamaskeneSteel = value; OnPropertyChanged(nameof(GoodThamaskeneSteel)); } } }
+        private bool _goodHides = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_hides_Name}Hides", Order = 22, RequireRestart = false)]
+        public bool GoodHides { get => _goodHides; set { if (_goodHides != value) { _goodHides = value; OnPropertyChanged(nameof(GoodHides)); } } }
+        private bool _goodPlanks = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_planks_Name}Planks", Order = 23, RequireRestart = false)]
+        public bool GoodPlanks { get => _goodPlanks; set { if (_goodPlanks != value) { _goodPlanks = value; OnPropertyChanged(nameof(GoodPlanks)); } } }
+        private bool _goodFelt = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_felt_Name}Felt", Order = 24, RequireRestart = false)]
+        public bool GoodFelt { get => _goodFelt; set { if (_goodFelt != value) { _goodFelt = value; OnPropertyChanged(nameof(GoodFelt)); } } }
+        private bool _goodTools = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_tools_Name}Tools", Order = 25, RequireRestart = false)]
+        public bool GoodTools { get => _goodTools; set { if (_goodTools != value) { _goodTools = value; OnPropertyChanged(nameof(GoodTools)); } } }
+        private bool _goodSheep = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_sheep_Name}Sheep", Order = 26, RequireRestart = false)]
+        public bool GoodSheep { get => _goodSheep; set { if (_goodSheep != value) { _goodSheep = value; OnPropertyChanged(nameof(GoodSheep)); } } }
+        private bool _goodCow = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_cow_Name}Cow", Order = 27, RequireRestart = false)]
+        public bool GoodCow { get => _goodCow; set { if (_goodCow != value) { _goodCow = value; OnPropertyChanged(nameof(GoodCow)); } } }
+        private bool _goodHog = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_Goods}Goods", GroupOrder = 2)]
+        [SettingPropertyBool("{=SaleLoot_Good_hog_Name}Hog", Order = 28, RequireRestart = false)]
+        public bool GoodHog { get => _goodHog; set { if (_goodHog != value) { _goodHog = value; OnPropertyChanged(nameof(GoodHog)); } } }
+        // ============================================================
+        //  FOOD: SELL (GroupOrder = 3)
+        // ============================================================
+        private bool _enableFood = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_EnableFood_Name}Sell surplus food", Order = -5,
+        RequireRestart = false, IsToggle = true)]
+        public bool EnableFood
+        {
+            get => _enableFood;
+            set { if (_enableFood != value) { _enableFood = value; OnPropertyChanged(nameof(EnableFood)); } }
+        }
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _foodPriceCondition = new Dropdown<string>(CreateSellPriceOptions(), selectedIndex: 2);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyDropdown("{=SaleLoot_GoodsPriceMode_Name}Price condition", Order = -4,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_GoodsPriceMode_Hint}Minimum profit color required to sell checked food. Requires the Trade perk 'Appraiser' (level 25) to evaluate market prices; without it, all prices are treated as average.")]
+        public Dropdown<string> FoodPriceCondition
+        {
+            get => _foodPriceCondition;
+            set { if (_foodPriceCondition != value) { _foodPriceCondition = value; OnPropertyChanged(nameof(FoodPriceCondition)); } }
+        }
+        private int _keepFoodDays = 50;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyInteger("{=SaleLoot_KeepFoodDays_Name}Keep food for (days)", 1, 1000, "0", Order = -3,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_KeepFoodDays_Hint}Minimum total food reserve calculated from your party's current daily consumption.")]
+        public int KeepFoodDays
+        {
+            get => Clamp(_keepFoodDays, 1, 1000);
+            set { int v = Clamp(value, 1, 1000); if (_keepFoodDays != v) { _keepFoodDays = v; OnPropertyChanged(nameof(KeepFoodDays)); } }
+        }
+        private int _keepFoodVarietyCount = 9;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyInteger("{=SaleLoot_KeepFoodVariety_Name}Keep food variety (types)", 1, 9, "0", Order = -2,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_KeepFoodVariety_Hint}How many distinct food types to protect in your inventory for morale and Steward XP (prioritizes rarer/pricier foods).")]
+        public int KeepFoodVarietyCount
+        {
+            get => Clamp(_keepFoodVarietyCount, 1, 9);
+            set { int v = Clamp(value, 1, 9); if (_keepFoodVarietyCount != v) { _keepFoodVarietyCount = v; OnPropertyChanged(nameof(KeepFoodVarietyCount)); } }
+        }
+        private int _minPerFoodType = 50;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyInteger("{=SaleLoot_MinPerFoodType_Name}Minimum per protected food type", 0, 1000, "0", Order = -1,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_MinPerFoodType_Hint}Minimum amount to keep for each protected food type.")]
+        public int MinPerFoodType
+        {
+            get => Clamp(_minPerFoodType, 0, 1000);
+            set { int v = Clamp(value, 0, 1000); if (_minPerFoodType != v) { _minPerFoodType = v; OnPropertyChanged(nameof(MinPerFoodType)); } }
+        }
+        private bool _foodGrain = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_grain_Name}Grain", Order = 0, RequireRestart = false)]
+        public bool FoodGrain { get => _foodGrain; set { if (_foodGrain != value) { _foodGrain = value; OnPropertyChanged(nameof(FoodGrain)); } } }
+        private bool _foodFish = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_fish_Name}Fish", Order = 1, RequireRestart = false)]
+        public bool FoodFish { get => _foodFish; set { if (_foodFish != value) { _foodFish = value; OnPropertyChanged(nameof(FoodFish)); } } }
+        private bool _foodMeat = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_meat_Name}Meat", Order = 2, RequireRestart = false)]
+        public bool FoodMeat { get => _foodMeat; set { if (_foodMeat != value) { _foodMeat = value; OnPropertyChanged(nameof(FoodMeat)); } } }
+        private bool _foodBeer = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_beer_Name}Beer", Order = 3, RequireRestart = false)]
+        public bool FoodBeer { get => _foodBeer; set { if (_foodBeer != value) { _foodBeer = value; OnPropertyChanged(nameof(FoodBeer)); } } }
+        private bool _foodCheese = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_cheese_Name}Cheese", Order = 4, RequireRestart = false)]
+        public bool FoodCheese { get => _foodCheese; set { if (_foodCheese != value) { _foodCheese = value; OnPropertyChanged(nameof(FoodCheese)); } } }
+        private bool _foodButter = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_butter_Name}Butter", Order = 5, RequireRestart = false)]
+        public bool FoodButter { get => _foodButter; set { if (_foodButter != value) { _foodButter = value; OnPropertyChanged(nameof(FoodButter)); } } }
+        private bool _foodGrape = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_grape_Name}Grapes", Order = 6, RequireRestart = false)]
+        public bool FoodGrape { get => _foodGrape; set { if (_foodGrape != value) { _foodGrape = value; OnPropertyChanged(nameof(FoodGrape)); } } }
+        private bool _foodOlives = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_olives_Name}Olives", Order = 7, RequireRestart = false)]
+        public bool FoodOlives { get => _foodOlives; set { if (_foodOlives != value) { _foodOlives = value; OnPropertyChanged(nameof(FoodOlives)); } } }
+        private bool _foodDateFruit = false;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodSell}Food: Sell", GroupOrder = 3)]
+        [SettingPropertyBool("{=SaleLoot_Food_date_fruit_Name}Date Fruit", Order = 8, RequireRestart = false)]
+        public bool FoodDateFruit { get => _foodDateFruit; set { if (_foodDateFruit != value) { _foodDateFruit = value; OnPropertyChanged(nameof(FoodDateFruit)); } } }
+        // ============================================================
+        //  FOOD: BUY (GroupOrder = 4)
+        // ============================================================
+        private bool _enableFoodBuy = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy", GroupOrder = 4)]
+        [SettingPropertyBool("{=SaleLoot_EnableFoodBuy_Name}Buy provisions", Order = -12,
+        RequireRestart = false, IsToggle = true)]
+        public bool EnableFoodBuy
+        {
+            get => _enableFoodBuy;
+            set { if (_enableFoodBuy != value) { _enableFoodBuy = value; OnPropertyChanged(nameof(EnableFoodBuy)); } }
+        }
+        private bool _useGoldReserve = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy", GroupOrder = 4)]
+        [SettingPropertyBool("{=SaleLoot_UseGoldReserve_Name}Keep minimum gold reserve", Order = -11,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_UseGoldReserve_Hint}Enable or disable the minimum gold reserve limit when auto-buying provisions.")]
+        public bool UseGoldReserve
+        {
+            get => _useGoldReserve;
+            set { if (_useGoldReserve != value) { _useGoldReserve = value; OnPropertyChanged(nameof(UseGoldReserve)); } }
+        }
+        private int _minGoldReserve = 100000;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_MinGoldReserve_Name}Do not buy if gold is below", 0, 1000000, "0", Order = -10,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_MinGoldReserve_Hint}Keep at least this amount of denars in your treasury when auto-buying provisions.")]
+        public int MinGoldReserve
+        {
+            get => Clamp(_minGoldReserve, 0, 1000000);
+            set { int v = Clamp(value, 0, 1000000); if (_minGoldReserve != v) { _minGoldReserve = v; OnPropertyChanged(nameof(MinGoldReserve)); } }
+        }
+        private bool _useInventoryWeightLimit = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy", GroupOrder = 4)]
+        [SettingPropertyBool("{=SaleLoot_UseInvWeight_Name}Limit buying by inventory weight", Order = -9,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_UseInvWeight_Hint}Enable or disable stopping provision purchases when your inventory approaches carrying capacity.")]
+        public bool UseInventoryWeightLimit
+        {
+            get => _useInventoryWeightLimit;
+            set { if (_useInventoryWeightLimit != value) { _useInventoryWeightLimit = value; OnPropertyChanged(nameof(UseInventoryWeightLimit)); } }
+        }
+        private int _maxInventoryWeightPercent = 100;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_MaxInvWeight_Name}Max inventory load when buying (%)", 10, 100, "0", Order = -8,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_MaxInvWeight_Hint}Stop buying provisions once your party inventory reaches this percentage of its carrying capacity.")]
+        public int MaxInventoryWeightPercent
+        {
+            get => Clamp(_maxInventoryWeightPercent, 10, 100);
+            set { int v = Clamp(value, 10, 100); if (_maxInventoryWeightPercent != v) { _maxInventoryWeightPercent = v; OnPropertyChanged(nameof(MaxInventoryWeightPercent)); } }
+        }
+        private bool _villageBuyOnly = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy", GroupOrder = 4)]
+        [SettingPropertyBool("{=SaleLoot_VillageBuyOnly_Name}In villages, only buy provisions", Order = -7,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_VillageBuyOnly_Hint}When clicking the mod option in a village, skip selling loot so village notables keep their gold and power.")]
+        public bool VillageBuyOnly
+        {
+            get => _villageBuyOnly;
+            set { if (_villageBuyOnly != value) { _villageBuyOnly = value; OnPropertyChanged(nameof(VillageBuyOnly)); } }
+        }
+        private bool _villageIgnorePrice = true;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy", GroupOrder = 4)]
+        [SettingPropertyBool("{=SaleLoot_VillageIgnorePrice_Name}In villages, buy at any price (up to 2x market)", Order = -6,
+        RequireRestart = false,
+        HintText = "{=SaleLoot_VillageIgnorePrice_Hint}Ignore profit color condition in villages for enabled food items, while still capping purchase price at 2x base market value.")]
+        public bool VillageIgnorePrice
+        {
+            get => _villageIgnorePrice;
+            set { if (_villageIgnorePrice != value) { _villageIgnorePrice = value; OnPropertyChanged(nameof(VillageIgnorePrice)); } }
+        }
+        // --- 1. Grain ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyGrainMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 3);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_grain_Name}Grain", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value to prevent overpaying during sieges or famine. Profit colors require Trade perk 'Caravan Master' (25) or 'Market Dealer' (100).")]
+        public Dropdown<string> BuyGrainMode { get => _buyGrainMode; set { if (_buyGrainMode != value) { _buyGrainMode = value; OnPropertyChanged(nameof(BuyGrainMode)); } } }
+        private int _buyGrainDays = 50;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_grain_Name}Grain", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyDays_Hint}Target stock of this food type calculated from your party's current daily consumption.")]
+        public int BuyGrainDays { get => Clamp(_buyGrainDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyGrainDays != v) { _buyGrainDays = v; OnPropertyChanged(nameof(BuyGrainDays)); } } }
+        // --- 2. Fish ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyFishMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 3);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_fish_Name}Fish", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value to prevent overpaying during sieges or famine.")]
+        public Dropdown<string> BuyFishMode { get => _buyFishMode; set { if (_buyFishMode != value) { _buyFishMode = value; OnPropertyChanged(nameof(BuyFishMode)); } } }
+        private int _buyFishDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_fish_Name}Fish", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyFishDays { get => Clamp(_buyFishDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyFishDays != v) { _buyFishDays = v; OnPropertyChanged(nameof(BuyFishDays)); } } }
+        // --- 3. Meat ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyMeatMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 3);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_meat_Name}Meat", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value.")]
+        public Dropdown<string> BuyMeatMode { get => _buyMeatMode; set { if (_buyMeatMode != value) { _buyMeatMode = value; OnPropertyChanged(nameof(BuyMeatMode)); } } }
+        private int _buyMeatDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_meat_Name}Meat", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyMeatDays { get => Clamp(_buyMeatDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyMeatDays != v) { _buyMeatDays = v; OnPropertyChanged(nameof(BuyMeatDays)); } } }
+        // --- 4. Beer ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyBeerMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 3);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_beer_Name}Beer", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value.")]
+        public Dropdown<string> BuyBeerMode { get => _buyBeerMode; set { if (_buyBeerMode != value) { _buyBeerMode = value; OnPropertyChanged(nameof(BuyBeerMode)); } } }
+        private int _buyBeerDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_beer_Name}Beer", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyBeerDays { get => Clamp(_buyBeerDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyBeerDays != v) { _buyBeerDays = v; OnPropertyChanged(nameof(BuyBeerDays)); } } }
+        // --- 5. Cheese ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyCheeseMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 3);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_cheese_Name}Cheese", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value.")]
+        public Dropdown<string> BuyCheeseMode { get => _buyCheeseMode; set { if (_buyCheeseMode != value) { _buyCheeseMode = value; OnPropertyChanged(nameof(BuyCheeseMode)); } } }
+        private int _buyCheeseDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_cheese_Name}Cheese", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyCheeseDays { get => Clamp(_buyCheeseDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyCheeseDays != v) { _buyCheeseDays = v; OnPropertyChanged(nameof(BuyCheeseDays)); } } }
+        // --- 6. Butter ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyButterMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 3);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_butter_Name}Butter", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value.")]
+        public Dropdown<string> BuyButterMode { get => _buyButterMode; set { if (_buyButterMode != value) { _buyButterMode = value; OnPropertyChanged(nameof(BuyButterMode)); } } }
+        private int _buyButterDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_butter_Name}Butter", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyButterDays { get => Clamp(_buyButterDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyButterDays != v) { _buyButterDays = v; OnPropertyChanged(nameof(BuyButterDays)); } } }
+        // --- 7. Grapes ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyGrapeMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 3);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_grape_Name}Grapes", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value.")]
+        public Dropdown<string> BuyGrapeMode { get => _buyGrapeMode; set { if (_buyGrapeMode != value) { _buyGrapeMode = value; OnPropertyChanged(nameof(BuyGrapeMode)); } } }
+        private int _buyGrapeDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_grape_Name}Grapes", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyGrapeDays { get => Clamp(_buyGrapeDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyGrapeDays != v) { _buyGrapeDays = v; OnPropertyChanged(nameof(BuyGrapeDays)); } } }
+        // --- 8. Olives ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyOlivesMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 1);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_olives_Name}Olives", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value.")]
+        public Dropdown<string> BuyOlivesMode { get => _buyOlivesMode; set { if (_buyOlivesMode != value) { _buyOlivesMode = value; OnPropertyChanged(nameof(BuyOlivesMode)); } } }
+        private int _buyOlivesDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_olives_Name}Olives", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyOlivesDays { get => Clamp(_buyOlivesDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyOlivesDays != v) { _buyOlivesDays = v; OnPropertyChanged(nameof(BuyOlivesDays)); } } }
+        // --- 9. Date Fruit ---
+        // ВАЖНО: замени [string] на угловые скобки
+        private Dropdown<string> _buyDateFruitMode = new Dropdown<string>(CreateBuyPriceOptions(), selectedIndex: 1);
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_date_fruit_Name}Date Fruit", GroupOrder = 4)]
+        [SettingPropertyDropdown("{=SaleLoot_BuyMode_Name}Price condition", Order = 0, RequireRestart = false,
+        HintText = "{=SaleLoot_BuyMode_Hint}Condition to buy this food. 'Any price' is capped at 2x base market value.")]
+        public Dropdown<string> BuyDateFruitMode { get => _buyDateFruitMode; set { if (_buyDateFruitMode != value) { _buyDateFruitMode = value; OnPropertyChanged(nameof(BuyDateFruitMode)); } } }
+        private int _buyDateFruitDays = 20;
+        [SettingPropertyGroup("{=SaleLoot_Group_FoodBuy}Food: Buy/{=SaleLoot_Food_date_fruit_Name}Date Fruit", GroupOrder = 4)]
+        [SettingPropertyInteger("{=SaleLoot_BuyDays_Name}Buy up to stock for (days)", 1, 1000, "0", Order = 1, RequireRestart = false)]
+        public int BuyDateFruitDays { get => Clamp(_buyDateFruitDays, 1, 1000); set { int v = Clamp(value, 1, 1000); if (_buyDateFruitDays != v) { _buyDateFruitDays = v; OnPropertyChanged(nameof(BuyDateFruitDays)); } } }
+        // ============================================================
+        //  HELPERS
+        // ============================================================
+        private static int Clamp(int value, int min, int max)
+        {
+            if (value < min) return min;
+            if (value > max) return max;
+            return value;
+        }
+        public bool IsGoodsIdEnabled(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            switch (id)
+            {
+                case "wool": return GoodWool;
+                case "silver": return GoodSilver;
+                case "jewelry": return GoodJewelry;
+                case "salt": return GoodSalt;
+                case "spice": return GoodSpice;
+                case "cotton": return GoodCotton;
+                case "flax": return GoodFlax;
+                case "clay": return GoodClay;
+                case "pottery": return GoodPottery;
+                case "linen": return GoodLinen;
+                case "leather": return GoodLeather;
+                case "velvet": return GoodVelvet;
+                case "wine": return GoodWine;
+                case "oil": return GoodOil;
+                case "fur": return GoodFur;
+                case "hardwood": return GoodHardwood;
+                case "charcoal": return GoodCharcoal;
+                case "iron_ore": return GoodIronOre;
+                case "iron": return GoodIron;
+                case "steel": return GoodSteel;
+                case "fine_steel": return GoodFineSteel;
+                case "thamaskene_steel": return GoodThamaskeneSteel;
+                case "hides": return GoodHides;
+                case "planks": return GoodPlanks;
+                case "felt": return GoodFelt;
+                case "tools": return GoodTools;
+                case "sheep": return GoodSheep;
+                case "cow": return GoodCow;
+                case "hog": return GoodHog;
+                default: return false;
+            }
+        }
+        public bool IsFoodIdEnabled(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            switch (id)
+            {
+                case "grain": return FoodGrain;
+                case "fish": return FoodFish;
+                case "meat": return FoodMeat;
+                case "beer": return FoodBeer;
+                case "cheese": return FoodCheese;
+                case "butter": return FoodButter;
+                case "grape": return FoodGrape;
+                case "olives": return FoodOlives;
+                case "date_fruit": return FoodDateFruit;
+                default: return false;
+            }
+        }
+        public bool TryGetFoodBuyRule(string id, out int modeIndex, out int targetDays)
+        {
+            modeIndex = 0;
+            targetDays = 0;
+            if (string.IsNullOrEmpty(id)) return false;
+            switch (id)
+            {
+                case "grain": modeIndex = BuyGrainMode?.SelectedIndex ?? 0; targetDays = BuyGrainDays; return modeIndex > 0;
+                case "fish": modeIndex = BuyFishMode?.SelectedIndex ?? 0; targetDays = BuyFishDays; return modeIndex > 0;
+                case "meat": modeIndex = BuyMeatMode?.SelectedIndex ?? 0; targetDays = BuyMeatDays; return modeIndex > 0;
+                case "beer": modeIndex = BuyBeerMode?.SelectedIndex ?? 0; targetDays = BuyBeerDays; return modeIndex > 0;
+                case "cheese": modeIndex = BuyCheeseMode?.SelectedIndex ?? 0; targetDays = BuyCheeseDays; return modeIndex > 0;
+                case "butter": modeIndex = BuyButterMode?.SelectedIndex ?? 0; targetDays = BuyButterDays; return modeIndex > 0;
+                case "grape": modeIndex = BuyGrapeMode?.SelectedIndex ?? 0; targetDays = BuyGrapeDays; return modeIndex > 0;
+                case "olives": modeIndex = BuyOlivesMode?.SelectedIndex ?? 0; targetDays = BuyOlivesDays; return modeIndex > 0;
+                case "date_fruit": modeIndex = BuyDateFruitMode?.SelectedIndex ?? 0; targetDays = BuyDateFruitDays; return modeIndex > 0;
+                default: return false;
+            }
+        }
+    }
+}
+
+
+// ======================================================================
+// FILE: SaleLoot_SubModule.cs
+// ======================================================================
+
+using HarmonyLib;
+using System;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.GameMenus;
+using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.Core;
+using TaleWorlds.Library;
+using TaleWorlds.Localization;
+using TaleWorlds.MountAndBlade;
+
+namespace SaleLoot
+{
+    public class SaleLootSubModule : MBSubModuleBase
+    {
+        private Harmony _harmony;
+
+        protected override void OnSubModuleLoad()
+        {
+            base.OnSubModuleLoad();
+            try
+            {
+                _harmony = new Harmony("com.saleloot.patch");
+                _harmony.PatchAll(typeof(SaleLootSubModule).Assembly);
+
+                SaleLootLog.Clear();
+                SaleLootLog.Write("==== SaleLoot submodule loaded ====");
+
+                InformationManager.DisplayMessage(new InformationMessage("Sale Loot loaded.", Colors.Yellow));
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnSubModuleLoad", ex);
+                try { InformationManager.DisplayMessage(new InformationMessage("Sale Loot load error: " + ex.Message, Colors.Red)); } catch { }
+            }
+        }
+
+        protected override void OnSubModuleUnloaded()
+        {
+            base.OnSubModuleUnloaded();
+            try
+            {
+                SaleLootLog.Write("==== SaleLoot submodule unloaded ====");
+                _harmony?.UnpatchAll("com.saleloot.patch");
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnSubModuleUnloaded", ex);
+            }
+        }
+
+        protected override void OnGameStart(Game game, IGameStarter starterObject)
+        {
+            base.OnGameStart(game, starterObject);
+            try
+            {
+                if (game.GameType is Campaign)
+                {
+                    var starter = (CampaignGameStarter)starterObject;
+                    starter.AddBehavior(new SaleLootBehavior());
+                    SaleLootLog.Write("SaleLootBehavior added.");
+                }
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnGameStart", ex);
+            }
+        }
+    }
+
+    public class SaleLootBehavior : CampaignBehaviorBase
+    {
+        public override void RegisterEvents()
+        {
+            CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
+        }
+
+        public override void SyncData(IDataStore dataStore) { }
+
+        private void OnSessionLaunched(CampaignGameStarter starter)
+        {
+            try
+            {
+                string townText = new TextObject("{=SaleLoot_MenuOption}Sell Loot").ToString();
+                starter.AddGameMenuOption(
+                    "town",
+                    "saleloot_sell_option",
+                    townText,
+                    OnTownMenuCondition,
+                    OnMenuConsequence,
+                    false, 4, false, null);
+
+                string villageText = new TextObject("{=SaleLoot_VillageMenuOption}Buy Provisions").ToString();
+                starter.AddGameMenuOption(
+                    "village",
+                    "saleloot_village_buy_option",
+                    villageText,
+                    OnVillageMenuCondition,
+                    OnMenuConsequence,
+                    false, 3, false, null);
+
+                SaleLootLog.Write("Menu options registered on 'town' and 'village'.");
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnSessionLaunched", ex);
+            }
+        }
+
+        private bool OnTownMenuCondition(MenuCallbackArgs args)
+        {
+            try
+            {
+                var settings = SaleLootSettings.Instance;
+                if (settings == null || !settings.Enabled)
+                    return false;
+
+                var s = Settlement.CurrentSettlement;
+                if (s == null || !s.IsTown || s.Town == null)
+                    return false;
+
+                args.optionLeaveType = GameMenuOption.LeaveType.Trade;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnTownMenuCondition", ex);
+                return false;
+            }
+        }
+
+        private bool OnVillageMenuCondition(MenuCallbackArgs args)
+        {
+            try
+            {
+                var settings = SaleLootSettings.Instance;
+                if (settings == null || !settings.Enabled || !settings.EnableFoodBuy)
+                    return false;
+
+                var s = Settlement.CurrentSettlement;
+                if (s == null || !s.IsVillage || s.Village == null)
+                    return false;
+
+                args.optionLeaveType = GameMenuOption.LeaveType.Trade;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnVillageMenuCondition", ex);
+                return false;
+            }
+        }
+
+        private void OnMenuConsequence(MenuCallbackArgs args)
+        {
+            try
+            {
+                var settings = SaleLootSettings.Instance;
+                if (settings == null || !settings.Enabled) return;
+
+                SaleLootLog.Write(">>> OnMenuConsequence: user clicked menu option.");
+                SaleLootLogic.OpenTradeAndStage(Settlement.CurrentSettlement);
+            }
+            catch (Exception ex)
+            {
+                SaleLootLog.Exc("OnMenuConsequence", ex);
+            }
+        }
+    }
+}
+
+
